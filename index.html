@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a2e">
+<title>梧州→广东 5天自驾攻略 · 长隆+顺德</title>
+<style>
+  :root{
+    --ink:#12211f; --ink2:#3b4a47; --muted:#7a8a86;
+    --bg:#f4f1ea; --card:#fffdf8; --line:#e6e0d2;
+    --brand:#0f6b5c; --brand2:#12a08a; --gold:#c98a2e; --red:#c8452f;
+    --shadow:0 6px 24px rgba(18,33,31,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.65;font-size:15px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:560px;margin:0 auto;padding:0 14px 90px}
+
+  /* HERO */
+  header.hero{position:relative;overflow:hidden;background:
+    radial-gradient(1200px 400px at 80% -10%, #1f8f7c 0%, transparent 60%),
+    linear-gradient(160deg,#0c2427 0%,#0f3b36 55%,#14544a 100%);
+    color:#f3fbf8;padding:28px 18px 30px;border-radius:0 0 28px 28px}
+  header.hero::after{content:"";position:absolute;inset:0;background:
+    repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px);pointer-events:none}
+  .kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.12em;
+    color:#9fe0d0;border:1px solid rgba(159,224,208,.35);padding:4px 10px;border-radius:99px}
+  h1{font-size:27px;line-height:1.25;margin:14px 0 6px;letter-spacing:.01em}
+  h1 em{font-style:normal;color:#ffd48a}
+  .sub{color:#bfe3d9;font-size:13.5px;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);
+    border-radius:12px;padding:7px 11px;font-size:12.5px;color:#e8f7f2;backdrop-filter:blur(4px)}
+  .chip b{color:#ffd48a;font-weight:600}
+  .route{margin-top:18px;display:flex;align-items:center;gap:6px;font-size:12px;color:#a8d9cd;overflow-x:auto;white-space:nowrap;padding-bottom:2px;scrollbar-width:none}
+  .route::-webkit-scrollbar{display:none}
+  .route span{background:rgba(0,0,0,.18);padding:4px 9px;border-radius:8px}
+  .route i{opacity:.5;font-style:normal}
+
+  /* STICKY NAV */
+  nav.days{position:sticky;top:0;z-index:50;background:rgba(244,241,234,.9);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);margin:0 -14px;padding:8px 14px;
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  nav.days::-webkit-scrollbar{display:none}
+  nav.days a{flex:0 0 auto;font-size:12.5px;padding:6px 11px;border-radius:99px;
+    background:#fff;border:1px solid var(--line);color:var(--ink2);font-weight:500}
+  nav.days a.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+  /* SECTION */
+  section{margin-top:22px}
+  .sec-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 10px}
+  .sec-h h2{font-size:17px;margin:0;letter-spacing:.01em}
+  .sec-h small{color:var(--muted);font-size:12px}
+
+  /* DAY CARD */
+  .day{background:var(--card);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px;scroll-margin-top:56px}
+  .day-h{padding:14px 16px 12px;display:flex;gap:12px;align-items:flex-start;
+    background:linear-gradient(135deg,#0f6b5c,#12907c);color:#fff;position:relative}
+  .day-h .num{font-size:28px;font-weight:800;line-height:1;opacity:.95;letter-spacing:-.02em}
+  .day-h .num small{font-size:11px;font-weight:500;display:block;opacity:.8;letter-spacing:.1em}
+  .day-h .t{flex:1;min-width:0}
+  .day-h h3{margin:0;font-size:16.5px;line-height:1.35}
+  .day-h .d{font-size:12px;color:#b9e6da;margin-top:3px}
+  .day-h .tag{display:inline-block;font-size:11px;background:rgba(255,255,255,.16);
+    border-radius:6px;padding:2px 7px;margin-top:6px}
+  .day-body{padding:6px 16px 16px}
+
+  .tl{list-style:none;margin:8px 0 0;padding:0;position:relative}
+  .tl::before{content:"";position:absolute;left:44px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(#d9e8e3,#e9e2d2)}
+  .tl li{position:relative;padding:9px 0 9px 62px;min-height:36px}
+  .tl li .time{position:absolute;left:0;top:11px;width:38px;text-align:right;
+    font-size:11.5px;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+  .tl li::before{content:"";position:absolute;left:40.5px;top:16px;width:9px;height:9px;
+    border-radius:50%;background:#fff;border:2.5px solid var(--brand2);z-index:1}
+  .tl li.big::before{background:var(--gold);border-color:var(--gold)}
+  .tl li.rest::before{border-color:#c9c0aa}
+  .tl .tt{font-weight:600;font-size:14.5px}
+  .tl .tt .pill{font-size:10.5px;font-weight:600;background:#f0e6d2;color:#8a5d17;
+    border-radius:5px;padding:1px 5px;margin-left:5px;vertical-align:1px}
+  .tl .dd{color:var(--ink2);font-size:13px;margin-top:2px}
+  .tl .dd b{color:var(--red);font-weight:600}
+
+  .note{background:#fbf6ea;border:1px solid #efe2c4;border-radius:12px;padding:10px 12px;
+    font-size:12.5px;color:#6b5420;margin-top:12px}
+  .note b{color:#8a5d17}
+  .warn{background:#fdf0ec;border-color:#f3d3c9;color:#7a3323}
+  .warn b{color:#b23c25}
+  .good{background:#eef8f4;border-color:#cfe9df;color:#1d5c4d}
+  .good b{color:#0f6b5c}
+
+  .kv{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .kv span{font-size:12px;background:#f1efe7;border-radius:8px;padding:5px 9px;color:var(--ink2)}
+  .kv span b{color:var(--brand)}
+
+  /* CARDS GRID */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;
+    box-shadow:0 3px 14px rgba(18,33,31,.05)}
+  .card h4{margin:0 0 6px;font-size:13.5px;display:flex;align-items:center;gap:6px}
+  .card p{margin:0;font-size:12.5px;color:var(--ink2)}
+  .card .big{font-size:20px;font-weight:800;color:var(--brand);letter-spacing:-.02em}
+  .card .big small{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:0}
+
+  /* LISTS */
+  ul.clean{list-style:none;margin:0;padding:0}
+  ul.clean li{position:relative;padding:8px 0 8px 22px;border-bottom:1px dashed var(--line);font-size:13.5px}
+  ul.clean li:last-child{border-bottom:0}
+  ul.clean li::before{content:"";position:absolute;left:4px;top:15px;width:6px;height:6px;
+    border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+  ul.clean li b{font-weight:600}
+  ul.clean li small{color:var(--muted);font-size:12px;display:block;margin-top:1px}
+
+  /* FOOD */
+  .food{display:flex;flex-direction:column;gap:8px}
+  .fitem{display:flex;gap:10px;align-items:flex-start;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .fitem .ico{font-size:19px;line-height:1.3}
+  .fitem .tx{flex:1;min-width:0}
+  .fitem .tx b{font-size:13.5px}
+  .fitem .tx small{display:block;color:var(--ink2);font-size:12.5px;margin-top:1px}
+  .fitem .where{font-size:11px;color:var(--brand);background:#e9f5f1;border-radius:6px;
+    padding:2px 7px;white-space:nowrap;align-self:center}
+
+  /* BUDGET TABLE */
+  table.budget{width:100%;border-collapse:collapse;background:var(--card);
+    border-radius:16px;overflow:hidden;border:1px solid var(--line);font-size:13px}
+  table.budget th{background:#f0ede3;text-align:left;padding:9px 12px;font-size:12px;color:var(--ink2);font-weight:600}
+  table.budget td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+  table.budget td:first-child{white-space:nowrap;font-weight:600;width:1%}
+  table.budget th:first-child{white-space:nowrap}
+  table.budget td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;color:var(--brand)}
+  table.budget tr.total td{background:#eef8f4;font-weight:800;color:var(--ink);border-top:2px solid #cfe9df}
+  table.budget tr.total td:last-child{color:var(--red)}
+
+  /* CHECKLIST */
+  .check li{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:13.5px;cursor:pointer}
+  .check li:last-child{border-bottom:0}
+  .check li input{margin-top:3px;width:18px;height:18px;accent-color:var(--brand);flex:0 0 auto}
+  .check li.done span{color:var(--muted);text-decoration:line-through}
+
+  /* MAP LINKS */
+  .place{display:inline-block;border-bottom:1px dashed rgba(15,107,92,.45)}
+  .place::after{content:"↗";font-size:10px;color:var(--brand);margin-left:1px}
+
+  footer{margin-top:28px;padding:16px 4px;color:var(--muted);font-size:11.5px;line-height:1.7;text-align:center}
+  footer b{color:var(--ink2)}
+
+  @media (max-width:360px){
+    h1{font-size:23px}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="kicker">2027 · 兄弟自驾 · 5天4晚</span>
+  <h1>梧州 → 广东<br>长隆 <em>×</em> 顺德 <em>×</em> 广州</h1>
+  <p class="sub">两个人、一台车，游乐园玩到爽，顺德吃到撑。</p>
+  <div class="meta">
+    <div class="chip"><b>1/3</b> 周日出发</div>
+    <div class="chip"><b>1/7</b> 周四返程</div>
+    <div class="chip">全程约 <b>800km</b></div>
+    <div class="chip">预算 <b>¥5500–6500</b>/2人</div>
+  </div>
+  <div class="route">
+    <span>梧州</span><i>→</i><span>顺德大良</span><i>→</i><span>番禺长隆</span><i>→</i><span>广州老城</span><i>→</i><span>梧州</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="days" id="nav">
+  <a href="#overview">总览</a>
+  <a href="#d1">D1 顺德</a>
+  <a href="#d2">D2 水乡</a>
+  <a href="#d3">D3 欢乐世界</a>
+  <a href="#d4">D4 动物世界</a>
+  <a href="#d5">D5 广州</a>
+  <a href="#food">吃啥</a>
+  <a href="#budget">预算</a>
+  <a href="#tips">避坑</a>
+  <a href="#pack">清单</a>
+</nav>
+
+<!-- ============ 总览 ============ -->
+<section id="overview">
+  <div class="sec-h"><h2>行程总览</h2><small>为什么这么排</small></div>
+  <div class="grid">
+    <div class="card">
+      <h4>🗓 日期</h4>
+      <p>1/3 周日 — 1/7 周四<br>4晚：顺德1晚 · 番禺2晚 · 广州1晚</p>
+    </div>
+    <div class="card">
+      <h4>🚗 自驾</h4>
+      <p>梧州→顺德 <b>约280km</b> / 3.5h<br>长隆↔顺德 <b>29km</b> / 25min</p>
+    </div>
+    <div class="card">
+      <h4>🎢 长隆</h4>
+      <p>1/5 周二欢乐世界 + 大马戏<br>1/6 周三野生动物世界</p>
+    </div>
+    <div class="card">
+      <h4>💡 核心思路</h4>
+      <p>1/3 是元旦假期最后一天，<b>高速免费</b>但人多；把两个乐园放在<b>周二、周三平日</b>，票便宜、队短。</p>
+    </div>
+  </div>
+  <div class="note good">
+    <b>关键省钱点：</b>长隆「特定日」含所有周末和法定假日，1/3（周日）票价更贵。1/5、1/6 是平日，欢乐世界标准票 ¥250、野生动物世界 ¥300，且「欢乐世界+大马戏」平日套票 ¥510 比分开买省一大截。
+  </div>
+</section>
+
+<!-- ============ D1 ============ -->
+<section id="d1">
+  <div class="day">
+    <div class="day-h">
+      <div class="num">01<small>DAY</small></div>
+      <div class="t">
+        <h3>梧州 → 顺德大良 · 园林与双皮奶</h3>
+        <div class="d">1月3日 周日 · 约280km · 3–3.5h</div>
+        <span class="tag">🚗 出发日 · 顺德老城</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="tl">
+        <li><span class="time">06:50</span><div class="tt">出发前检查</div><div class="dd">加满油、查胎压、带好两人身份证（长隆刷身份证入园）。走 <b>广昆高速 G80</b> → 广佛肇高速 → 顺德大良。</div></li>
+        <li><span class="time">07:00</span><div class="tt">梧州出发<span class="pill">高速免费</span></div><div class="dd">元旦假期 1/1–1/3 24:00 七座及以下小客车免费。早走，避开下午返程高峰。</div></li>
+        <li><span class="time">10:30</span><div class="tt">抵达大良，先停车放行李</div><div class="dd">住清晖园 / 华盖路商圈，步行就能吃遍老城。</div></li>
+        <li class="big"><span class="time">11:30</span><div class="tt">午餐 · 猪肉婆私房菜<span class="pill">提前订位</span></div><div class="dd">招牌：<b>顺德鱼生</b>、煎酿鲮鱼、脆皮烧鹅、上汤鱼皮角。假期最后一天人多，建议 11:00 前到或电话订位。</div></li>
+        <li><span class="time">14:00</span><div class="tt"><a class="place" href="https://uri.amap.com/search?keyword=清晖园">清晖园</a></div><div class="dd">广东四大名园之一，岭南园林精华。逛 1.5h，拍砖雕、满洲窗、荷花池。</div></li>
+        <li><span class="time">15:40</span><div class="tt"><a class="place" href="https://uri.amap.com/search?keyword=华盖路步行街">华盖路步行街</a></div><div class="dd">骑楼老街，顺手买手信：伦教糕、大良崩砂、牛乳。</div></li>
+        <li class="big"><span class="time">16:20</span><div class="tt">下午茶 · 双皮奶</div><div class="dd"><b>民信老铺</b> 或 <b>仁信老铺</b> 双皮奶 + 姜撞奶；隔壁 <b>细妹五香牛杂</b> 来一份。</div></li>
+        <li><span class="time">17:30</span><div class="tt"><a class="place" href="https://uri.amap.com/search?keyword=顺峰山公园">顺峰山公园</a></div><div class="dd">看亚洲最大牌坊，环湖走一段看日落，消消食。</div></li>
+        <li class="big"><span class="time">19:00</span><div class="tt">晚餐 · 毋米粥 / 桑拿鸡</div><div class="dd">粥底火锅涮牛肉和鱼片，或桑拿鸡（蒸完鸡肉喝汤）。饭后宵夜可选 <b>大头华烧鹅</b>。</div></li>
+        <li class="rest"><span class="time">21:00</span><div class="tt">回酒店</div><div class="dd">住大良，早点睡，明天继续吃。</div></li>
+      </ul>
+      <div class="kv">
+        <span>🏨 住：<b>大良清晖园/华盖路</b></span>
+        <span>🅿️ 酒店停车先问清</span>
+        <span>🚶 当天步行约 6km</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section id="d2">
+  <div class="day">
+    <div class="day-h">
+      <div class="num">02<small>DAY</small></div>
+      <div class="t">
+        <h3>顺德深度 · 早茶 → 水乡 → 渔人码头 → 番禺</h3>
+        <div class="d">1月4日 周一 · 车程约 60km</div>
+        <span class="tag">🍵 世界美食之都 · 慢节奏</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="tl">
+        <li class="big"><span class="time">08:30</span><div class="tt">早茶 · 龙的酒楼 / 顺德人家</div><div class="dd">虾饺、凤爪、干蒸、伦教糕、陈村粉，一盅两件坐一上午。</div></li>
+        <li><span class="time">10:00</span><div class="tt"><a class="place" href="https://uri.amap.com/search?keyword=逢简水乡">逢简水乡</a><span class="pill">车程25min</span></div><div class="dd">杏坛镇的岭南水乡，小桥流水、巨济桥、明远桥、刘氏大宗祠。可坐游船（约 30–40 分钟，价格以现场为准）。</div></li>
+        <li><span class="time">12:00</span><div class="tt">午餐 · 水乡农家菜</div><div class="dd"><b>均安蒸猪</b>、拆鱼羹、煎鱼饼、水乡三宝，人均 ¥60–90。</div></li>
+        <li><span class="time">14:00</span><div class="tt"><a class="place" href="https://uri.amap.com/search?keyword=容桂渔人码头">容桂渔人码头</a> + 柴油机1959</div><div class="dd">旧厂房改的江边文创园，咖啡、涂鸦墙、旧机器拍照，适合两个大男生随便逛。</div></li>
+        <li><span class="time">16:30</span><div class="tt">驱车去番禺</div><div class="dd">约 35–40 分钟到长隆周边，入住酒店、停好车，接下来两天不用动车。</div></li>
+        <li class="big"><span class="time">18:00</span><div class="tt">晚餐 · 番禺市桥</div><div class="dd">市桥老城区大排档 / 滋粥楼顺德菜，人均 ¥70–100。</div></li>
+        <li class="rest"><span class="time">20:00</span><div class="tt">回酒店早睡</div><div class="dd">明天全天暴走，养足精神。</div></li>
+      </ul>
+      <div class="note warn">
+        <b>注意：</b>和美术馆、顺德博物馆等场馆周一通常闭馆，所以这天安排水乡和户外。若下雨，改去 <b>长鹿旅游休博园</b> 或商场。
+      </div>
+      <div class="kv">
+        <span>🏨 住：<b>番禺长隆周边</b></span>
+        <span>🚗 动车 2 次</span>
+        <span>🅿️ 酒店停车 2 天</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section id="d3">
+  <div class="day">
+    <div class="day-h">
+      <div class="num">03<small>DAY</small></div>
+      <div class="t">
+        <h3>长隆欢乐世界全天 + 国际大马戏</h3>
+        <div class="d">1月5日 周二 · 平日票价 · 不用开车</div>
+        <span class="tag">🎢 刺激项目拉满</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="tl">
+        <li><span class="time">09:15</span><div class="tt">到园区门口</div><div class="dd">官网公示 12/29–1/3 为 10:00–21:00，1 月平日时间以官网/现场为准（参考 10:00 开园）。刷身份证入园。</div></li>
+        <li class="big"><span class="time">10:00</span><div class="tt">开园先冲大项目</div><div class="dd">进园直奔最里面，从刺激到温和：<b>火箭过山车 → 弹射过山车 → 超级激流 → 超级海盗船 → 自由落体 → 魔力秋千 → 飓风飞椅 → 星际战舰</b>。</div></li>
+        <li><span class="time">12:30</span><div class="tt">午餐 · 园内</div><div class="dd">园内餐饮人均 ¥50–80；可带少量未开封零食和水。</div></li>
+        <li><span class="time">14:00</span><div class="tt">继续刷项目 + 花车巡游</div><div class="dd">巡游时间以当天公告为准。想省排队可现场买 <b>快趣达</b>（付费快速通行，限量发售）。</div></li>
+        <li><span class="time">17:00</span><div class="tt">出园晚餐</div><div class="dd">回酒店附近吃，洗个澡换身衣服。</div></li>
+        <li class="big"><span class="time">19:30</span><div class="tt">长隆国际大马戏《魔幻传奇 III》</div><div class="dd">常规 19:30 开演，17:00 开园；约 1.5 小时，300 多名演员。普通座<b>不对号、先到先得</b>，提前 30–40 分钟入场，选<b>中间区域靠过道</b>的位置。</div></li>
+      </ul>
+      <div class="note warn">
+        <b>设施变动（官网公告）：</b>超级大摆锤、龙卷风暴全天暂停；垂直过山车已升级为「超级激流」；十环过山车已拆除。别照着老攻略找项目。玩超级激流会湿身，<b>带一次性雨衣</b>。
+      </div>
+      <div class="note good">
+        <b>买票方案（平日标准票，官网参考价）：</b>欢乐世界+大马戏普通座套票 <b>¥510/人</b>；野生动物世界平日 <b>¥300/人</b>。两天合计约 <b>¥810/人</b>。官网另有「2园2日 欢乐世界+动物世界 ¥465」，但加单买大马戏 ¥450 反而更贵。
+      </div>
+      <div class="kv">
+        <span>🏨 住：<b>番禺长隆周边</b>（连住）</span>
+        <span>🎫 提前 1 天官方渠道实名预约</span>
+        <span>👟 穿运动鞋</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section id="d4">
+  <div class="day">
+    <div class="day-h">
+      <div class="num">04<small>DAY</small></div>
+      <div class="t">
+        <h3>长隆野生动物世界 → 广州珠江夜游</h3>
+        <div class="d">1月6日 周三 · 9:30–18:00 · 晚上进市区</div>
+        <span class="tag">🐼 小火车+缆车 · 珠江夜色</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="tl">
+        <li><span class="time">09:00</span><div class="tt">开园就进</div><div class="dd">9:30 开园（12 月公示时间，1 月以官网为准），北门进最顺。</div></li>
+        <li class="big"><span class="time">09:40</span><div class="tt">小火车穿越五大洲</div><div class="dd">约 40 分钟，看长颈鹿、斑马、狮子、白虎，早班车人最少。</div></li>
+        <li><span class="time">10:40</span><div class="tt">空中缆车</div><div class="dd">环园俯瞰，和地面完全两种视角。</div></li>
+        <li><span class="time">11:30</span><div class="tt">熊猫乐园 + 考拉园</div><div class="dd">全球唯一存活的大熊猫三胞胎；澳洲以外最大考拉种群。</div></li>
+        <li><span class="time">12:30</span><div class="tt">园内午餐</div><div class="dd">人均 ¥60–90。</div></li>
+        <li><span class="time">14:00</span><div class="tt">长颈鹿广场 → 百虎山 → 科莫多龙</div><div class="dd">花 20 元买树枝喂长颈鹿，拍照出片。</div></li>
+        <li><span class="time">17:30</span><div class="tt">驱车进广州市区</div><div class="dd">约 19km / 30–40 分钟。<b>非粤A小客车工作日 7:30–9:00、17:00–19:00 限行</b>，建议 19:00 后进城，或把车留在番禺酒店、坐地铁 3 号线进城。</div></li>
+        <li class="big"><span class="time">20:00</span><div class="tt">珠江夜游 + 广州塔夜景</div><div class="dd">天字码头 / 海心沙上船，约 1 小时；或去 <b>琶醍</b> 江边喝一杯，兄弟局收尾。</div></li>
+      </ul>
+      <div class="note">
+        <b>备选：</b>不想看动物可换「长隆飞鸟乐园」或直接下午进市区逛北京路。但野生动物世界是长隆口碑最好的园，建议保留。
+      </div>
+      <div class="kv">
+        <span>🏨 住：<b>广州天河/北京路/海珠</b></span>
+        <span>🎫 野生动物世界平日 ¥300/人</span>
+        <span>🌡 早晚 10–14℃，带外套</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ D5 ============ -->
+<section id="d5">
+  <div class="day">
+    <div class="day-h">
+      <div class="num">05<small>DAY</small></div>
+      <div class="t">
+        <h3>广州老城早茶 → 永庆坊 → 返程梧州</h3>
+        <div class="d">1月7日 周四 · 约276km · 3.5h</div>
+        <span class="tag">🥟 收尾不赶路</span>
+      </div>
+    </div>
+    <div class="day-body">
+      <ul class="tl">
+        <li class="big"><span class="time">08:30</span><div class="tt">早茶 · 点都德 / 陶陶居 / 广州酒家</div><div class="dd">虾饺、红米肠、叉烧包、艇仔粥，广东之行圆满收尾。</div></li>
+        <li><span class="time">10:00</span><div class="tt"><a class="place" href="https://uri.amap.com/search?keyword=永庆坊">永庆坊</a> + <a class="place" href="https://uri.amap.com/search?keyword=沙面">沙面</a></div><div class="dd">骑楼、李小龙祖居、欧陆建筑群，走走拍拍 2 小时。或改去 <b>陈家祠</b>（门票约 ¥10）。</div></li>
+        <li><span class="time">12:00</span><div class="tt">午餐 · 炳胜品味</div><div class="dd">脆皮叉烧、秘制黑叉烧、豉油皇鹅肠。</div></li>
+        <li><span class="time">13:30</span><div class="tt">出发返程</div><div class="dd">广昆高速 G80 回梧州，约 3.5h，预计 17:00 到家。周四高速不免费，过路费约 ¥130。</div></li>
+      </ul>
+      <div class="note good">
+        <b>时间有余？</b>可把永庆坊换成 <b>广东省博物馆</b>（免费，需预约）或 <b>广州塔登塔</b>（约 ¥150 起）。返程建议 14:00 前上高速，避开晚高峰。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 吃什么 ============ -->
+<section id="food">
+  <div class="sec-h"><h2>顺德 & 广州必吃清单</h2><small>照着点不踩雷</small></div>
+  <div class="food">
+    <div class="fitem"><div class="ico">🐟</div><div class="tx"><b>顺德鱼生</b><small>薄如蝉翼，配十几种配料，两人点一条小的刚好</small></div><div class="where">猪肉婆</div></div>
+    <div class="fitem"><div class="ico">🍮</div><div class="tx"><b>双皮奶 / 姜撞奶</b><small>奶皮厚、入口即化，饭后必来一碗</small></div><div class="where">民信·仁信</div></div>
+    <div class="fitem"><div class="ico">🍚</div><div class="tx"><b>毋米粥火锅</b><small>米汤做锅底，先涮海鲜再涮牛肉，最后喝粥</small></div><div class="where">太艮堡</div></div>
+    <div class="fitem"><div class="ico">🐔</div><div class="tx"><b>桑拿鸡</b><small>蒸汽蒸熟，鸡肉嫩、底下汤鲜</small></div><div class="where">阿多私房菜</div></div>
+    <div class="fitem"><div class="ico">🦢</div><div class="tx"><b>烧鹅</b><small>皮脆肉嫩，斩半只打包当宵夜</small></div><div class="where">大头华</div></div>
+    <div class="fitem"><div class="ico">🥟</div><div class="tx"><b>早茶</b><small>一盅两件，虾饺凤爪伦教糕陈村粉</small></div><div class="where">龙的酒楼</div></div>
+    <div class="fitem"><div class="ico">🥩</div><div class="tx"><b>均安蒸猪</b><small>整猪蒸制，肥而不腻，水乡里吃最地道</small></div><div class="where">逢简水乡</div></div>
+    <div class="fitem"><div class="ico">🍗</div><div class="tx"><b>脆皮叉烧</b><small>广州收尾大菜，甜咸焦香</small></div><div class="where">炳胜品味</div></div>
+  </div>
+</section>
+
+<!-- ============ 预算 ============ -->
+<section id="budget">
+  <div class="sec-h"><h2>两人预算（估算）</h2><small>平日票价 · 不含购物</small></div>
+  <table class="budget">
+    <tr><th>项目</th><th>说明</th><th>约</th></tr>
+    <tr><td>门票</td><td>欢乐世界+大马戏 ¥510×2<br>野生动物世界 ¥300×2</td><td>¥1620</td></tr>
+    <tr><td>住宿 4 晚</td><td>顺德 ¥350 + 番禺 ¥450×2 + 广州 ¥450</td><td>¥1700</td></tr>
+    <tr><td>餐饮</td><td>5 天，含 2 顿正餐升级 + 宵夜</td><td>¥1800</td></tr>
+    <tr><td>油费过路</td><td>往返约 800km；去程免费、回程约 ¥130</td><td>¥550</td></tr>
+    <tr><td>停车杂项</td><td>园区、酒店、地铁、游船</td><td>¥400</td></tr>
+    <tr class="total"><td colspan="2">合计（2 人）</td><td>¥6070</td></tr>
+  </table>
+  <div class="note" style="margin-top:10px">
+    <b>弹性区间：</b>住经济型 + 少点大菜可压到 <b>¥5200</b>；住长隆园区酒店或升级大马戏座位会到 <b>¥7000+</b>。门票以长隆官网当日为准，1 月价格可能微调。
+  </div>
+</section>
+
+<!-- ============ 避坑 ============ -->
+<section id="tips">
+  <div class="sec-h"><h2>自驾 & 游园避坑</h2><small>出发前看一遍</small></div>
+  <div class="card" style="padding:6px 14px 8px">
+    <ul class="clean">
+      <li><b>长隆必须实名购票</b><small>官方公众号/官网提前 1 天预约，入园刷购票时填的身份证原件，两人都要带。</small></li>
+      <li><b>广州工作日高峰限行</b><small>非粤A小客车 7:30–9:00、17:00–19:00 在管控区域限行。1/6 晚上进市区要么 19:00 后，要么把车停番禺坐地铁 3 号线。以广州交警最新公告为准。</small></li>
+      <li><b>元旦高速免费到 1/3 24:00</b><small>去程白嫖过路费；返程 1/7 正常收费，约 ¥130。</small></li>
+      <li><b>园区停车</b><small>长隆各园区有停车场，收费以现场公示为准；住周边酒店可问是否有免费车位。</small></li>
+      <li><b>大马戏选座</b><small>普通座不对号，先到先得。提前 30–40 分钟进场，坐中间区域靠过道。</small></li>
+      <li><b>1 月天气</b><small>广州 10–20℃，早晚凉，带薄外套；玩水上项目带一次性雨衣和备用袜子。</small></li>
+      <li><b>顺德热门餐厅排队</b><small>猪肉婆、民信老铺饭点排长队，错峰或提前电话订位。</small></li>
+      <li><b>园内消费</b><small>长隆园内餐饮偏贵，可带未开封水和少量零食；快趣达是付费项目，按需购买。</small></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 清单 ============ -->
+<section id="pack">
+  <div class="sec-h"><h2>出发清单</h2><small>点一下打勾，自动保存</small></div>
+  <div class="card" style="padding:4px 14px 8px">
+    <ul class="clean check" id="checklist">
+      <li><input type="checkbox"><span>两人身份证原件（长隆刷证入园）</span></li>
+      <li><input type="checkbox"><span>驾驶证、行驶证、保险单</span></li>
+      <li><input type="checkbox"><span>长隆门票提前 1 天官方预约</span></li>
+      <li><input type="checkbox"><span>酒店预订（顺德1晚 + 番禺2晚 + 广州1晚）</span></li>
+      <li><input type="checkbox"><span>薄外套、运动鞋、换洗衣物</span></li>
+      <li><input type="checkbox"><span>一次性雨衣（超级激流）</span></li>
+      <li><input type="checkbox"><span>充电宝、车充、数据线</span></li>
+      <li><input type="checkbox"><span>常用药：晕车药、肠胃药、创可贴</span></li>
+      <li><input type="checkbox"><span>车载手机支架、提前下载离线地图</span></li>
+      <li><input type="checkbox"><span>出发前加满油、查胎压</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <b>梧州 → 顺德 → 长隆 → 广州 · 2027.01.03–01.07</b><br>
+  门票、营业时间、演出场次均来自长隆官网公示（2026年12月），出行前请以官网/现场公告为准。<br>
+  地图链接跳转高德搜索，导航请以实时路况为准。
+</footer>
+
+</div>
+
+<script>
+(function(){
+  // 导航高亮
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.days a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 80, idx = 0;
+    for (var i=0;i<secs.length;i++){ if (secs[i] && secs[i].offsetTop <= y) idx = i; }
+    links.forEach(function(a,i){ a.classList.toggle('on', i===idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // 清单本地保存
+  var KEY = 'gd-trip-2027-check';
+  var items = Array.prototype.slice.call(document.querySelectorAll('#checklist li'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+  items.forEach(function(li, i){
+    var cb = li.querySelector('input');
+    if (saved[i]) { cb.checked = true; li.classList.add('done'); }
+    cb.addEventListener('change', function(){
+      li.classList.toggle('done', cb.checked);
+      saved[i] = cb.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
